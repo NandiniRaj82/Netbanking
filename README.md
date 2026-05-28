@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# N7 Banking — Frontend Implementation
 
-## Getting Started
+A pixel-perfect, fully responsive frontend implementation of the N7 fintech landing page, built with **Next.js 16** and **Tailwind CSS v4**.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS v4
+- **Language**: TypeScript
+- **Fonts**: Archivo, Chivo Mono, Roboto, Plus Jakarta Sans (via Google Fonts)
+- **Deployment**: Vercel
+
+## 📁 Project Structure
+
+```
+├── app/
+│   ├── globals.css          # Design tokens, custom animations, utilities
+│   ├── layout.tsx           # Root layout with fonts & metadata
+│   └── page.tsx             # Main page (section assembly)
+├── components/
+│   ├── ui/
+│   │   ├── Button.tsx       # Primary/outline/ghost variants
+│   │   └── Badge.tsx        # Pill badge component
+│   ├── Navbar.tsx           # Sticky responsive navbar
+│   └── MarqueeTicker.tsx    # Yellow infinite scrolling ticker
+├── sections/
+│   ├── HeroSection.tsx      # Hero with mockup + trusted-by logos
+│   ├── SolutionsSection.tsx # 5 solution cards grid
+│   ├── CoreBankingSection.tsx # Dashboard mockup split layout
+│   ├── FeaturesSection.tsx  # Feature checklist + CB7 UI mockup
+│   ├── DigitalBankingSection.tsx # Phone mockups + feature rows
+│   ├── PaperlessCTASection.tsx   # Full-width CTA strip
+│   ├── InsightsSection.tsx  # Blog cards grid
+│   ├── CaseStudiesSection.tsx    # Case studies with pagination
+│   └── FooterSection.tsx    # Footer with N7 logo + links
+├── data/
+│   ├── solutions.ts         # Solution cards data
+│   ├── insights.ts          # Blog posts data
+│   ├── caseStudies.ts       # Case study cards data
+│   └── footerLinks.ts       # Footer links & addresses
+└── public/
+    └── assets/              # Add your Figma-exported images here
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Setup & Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
+- Node.js 18+
+- npm
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation
 
-## Learn More
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd assign
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start development server
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-## Deploy on Vercel
+### Build for Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌐 Vercel Deployment
+
+This project is pre-configured for Vercel deployment:
+
+1. Push your code to GitHub
+2. Import the repository on [vercel.com](https://vercel.com)
+3. Click **Deploy** — no additional configuration needed
+
+Or use the Vercel CLI:
+```bash
+npx vercel
+```
+
+## 🎨 Design System
+
+### Colors
+| Token | Value | Usage |
+|-------|-------|-------|
+| `n7-black` | `#000D12` | Main background |
+| `n7-dark` | `#030D1B` | Section backgrounds |
+| `n7-navy` | `#081E69` | Accent dark blue |
+| `n7-sky` | `#00B4FD` | Gradient start |
+| `n7-blue` | `#003ACE` | Gradient end / CTA |
+| `n7-white` | `#E9F4F9` | Primary text |
+| `n7-muted` | `#586E84` | Secondary/muted text |
+| `n7-purple` | `#9280FD` | Transaction accent |
+| `n7-yellow` | `#FFD600` | Marquee ticker bg |
+
+### Typography
+- **Headings**: Archivo (500–700)
+- **Buttons**: Chivo Mono (400, uppercase)
+- **Body**: Archivo (400)
+- **Card UI**: Plus Jakarta Sans (400–700, replaces Gilroy)
+
+## 📸 Adding Real Assets
+
+To add your Figma-exported images:
+
+1. Export images from Figma (PNG/WebP)
+2. Place them in `public/assets/`
+3. Reference them with `<Image src="/assets/your-image.webp" ... />`
+
+## 🔧 Customization
+
+- **Data**: Edit files in `data/` to update content
+- **Colors**: Modify `@theme` block in `app/globals.css`
+- **Animations**: Adjust `@keyframes` in `globals.css`
+
+## 📱 Responsive Breakpoints
+
+| Breakpoint | Width | Target Device |
+|-----------|-------|---------------|
+| Default | < 640px | Mobile |
+| `sm` | 640px | Large mobile |
+| `md` | 768px | Tablet |
+| `lg` | 1024px | Desktop |
+| `xl` | 1280px | Large desktop |
+
+---
+
+Built for the Codelinear technical assignment.
